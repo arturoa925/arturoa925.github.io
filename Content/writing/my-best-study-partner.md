@@ -15,17 +15,15 @@ Professor is the Grok Bot I set up as a tutor. Since November 2026 I have used i
 
 Professor starts with one mark. A finished drawing hides which mark is doing the work.
 
-On the LeetCode problem, it draws the array before I code. A line of code can hide the step it takes. The array cannot. Each index I mean to move stays a mark I can point at. Open the editor first and a wrong step already looks like code.
+My last session started with Top K Frequent Elements: given an array and k, return the k values that show up most often. Before any code, Professor annotated one small array, [4, 4, 4, 5, 5, 6] with k = 2, and traced it one stage at a time. A dictionary counts each number: 4 three times, 5 twice, 6 once. Then the counts become array indexes, so slot 3 holds [4], slot 2 holds [5], and slot 1 holds [6]. Last, a walk from the top slot down collects numbers until I have k. Every stage had its own diagram and trace table, so I could point at the mark where the data changed. The buckets exist so the counts never get sorted, which is the difference between O(n log n) and O(n).
 
-On the design topic, it sketches the server diagram before we add a cache. A cache on a blank sketch is a box I can name and cannot defend. The box has no job until I can point at the failure it stops.
+Once the big picture held, we went through the Swift function line by line. Why `counts[num, default: 0] += 1` needs the default. What `[[Int]]` means. Why the loop can return early once it has k.
 
-The first system design lesson was that sequence, starting as a single server. One machine answers a request, and every request waits on the same processor, memory, and connection out. It fails when more arrive than that machine can finish. Only then does a load balancer go on the drawing. Spreading the requests removes the ceiling of one process, and it adds a failure the single server did not have: shared state. A write accepted on one machine is invisible to a read served by another, unless something shares it.
+Then we moved to system design, a URL shortener, and I came in with almost no server knowledge. Professor did not open with architecture. It opened with what happens when I paste a long URL: the service makes a short code and saves the pair in a database. When someone clicks, the browser sends the code, the service looks it up, and it answers with a redirect. Only then did it name the pieces: an API, a database, code generation, and a cache. I had to ask what a write and a read even meant here. It answered with adding a contact to a phone and looking one up.
 
-Caching is next, because the balanced diagram still repeats work. The same read, with an answer that has not changed, goes back to the origin every time. A cache decides what may be stale, and for how long. A fast wrong answer is a new bug.
+Each box then went on the drawing when the last one failed. I guessed the cache was the bottleneck. Professor sent me back to the two flow diagrams: every request goes through the API, and a stateless API can run as copies behind a load balancer. A database cannot copy that way, because the copies would disagree. When I proposed holding a short code until the first server saved it, Professor named that a lock and showed the database's unique rule doing the same job in one step.
 
-Redis answers a different failure. A cache inside one process is invisible to the other machines, so the shared store sits outside all of them, and an entry leaves when the reason for keeping it expires. A CDN is last, for bytes that are never computed per request. A static file can sit at an edge near the reader and never touch the origin.
-
-Each piece was added only when the previous design failed. In that order I can say which failure paid for which box.
+I could not have named any of that before the session. In that order I can say which failure paid for which box.
 
 ## Back and forth
 
